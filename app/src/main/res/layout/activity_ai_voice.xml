@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_gradient_dark"
+    android:keepScreenOn="true">
+
+    <!-- Top Area: Name and Timer -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_centerHorizontal="true"
+        android:layout_marginTop="60dp"
+        android:gravity="center">
+
+        <TextView
+            android:id="@+id/tvHeader"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Health Passport AI"
+            android:textColor="#FFFFFF"
+            android:textSize="28sp"
+            android:textStyle="bold"/>
+
+        <TextView
+            android:id="@+id/tvTimer"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="00:00"
+            android:textColor="#DDDDDD"
+            android:textSize="18sp"
+            android:layout_marginTop="8dp"/>
+    </LinearLayout>
+
+    <!-- Center: Avatar / Pulse -->
+    <FrameLayout
+        android:layout_width="160dp"
+        android:layout_height="160dp"
+        android:layout_centerInParent="true">
+        
+        <View
+            android:layout_width="160dp"
+            android:layout_height="160dp"
+            android:background="@drawable/circle_gray"
+            android:backgroundTint="#22FFFFFF"/>
+            
+        <View
+            android:layout_width="120dp"
+            android:layout_height="120dp"
+            android:layout_gravity="center"
+            android:background="@drawable/circle_gray"
+            android:backgroundTint="#3B82F6"
+            android:elevation="4dp"/>
+
+        <ImageView
+            android:layout_width="60dp"
+            android:layout_height="60dp"
+            android:src="@android:drawable/ic_btn_speak_now"
+            android:layout_gravity="center"
+            android:elevation="10dp"
+            android:tint="#FFFFFF"/>
+    </FrameLayout>
+    
+    <!-- Status & Transcript below avatar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:layout_below="@+id/tvHeader"
+        android:layout_above="@+id/bottomControls"
+        android:gravity="center"
+        android:layout_marginBottom="120dp">
+        
+        <!-- Push it down manually to sit below center if needed, 
+             but RelativeLayout centerInParent rules might conflict. 
+             Let's use layout_marginTop from center instead. -->
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tvStatus"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Connected"
+        android:textColor="#AACCFF"
+        android:textSize="20sp"
+        android:layout_centerInParent="true"
+        android:layout_marginTop="120dp"/> 
+
+    <TextView
+        android:id="@+id/tvLiveText"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text=""
+        android:textColor="#FFFFFF"
+        android:textSize="22sp"
+        android:gravity="center"
+        android:layout_below="@+id/tvStatus"
+        android:layout_marginTop="20dp"
+        android:paddingHorizontal="30dp"
+        android:maxLines="3"
+        android:ellipsize="end"/>
+
+    <!-- Bottom Controls -->
+    <LinearLayout
+        android:id="@+id/bottomControls"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_marginBottom="50dp"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <!-- Fake Action Buttons -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:layout_marginBottom="40dp">
+            
+            <ImageView
+                android:layout_width="50dp"
+                android:layout_height="50dp"
+                android:src="@android:drawable/ic_lock_silent_mode_off"
+                android:background="@drawable/circle_gray"
+                android:backgroundTint="#33FFFFFF"
+                android:padding="12dp"
+                android:tint="#FFFFFF"
+                android:layout_marginHorizontal="20dp"/>
+            
+            <ImageView
+                android:layout_width="50dp"
+                android:layout_height="50dp"
+                android:src="@android:drawable/ic_menu_call"
+                android:background="@drawable/circle_gray"
+                android:backgroundTint="#33FFFFFF"
+                android:padding="12dp"
+                android:tint="#FFFFFF"
+                android:layout_marginHorizontal="20dp"/>
+
+            <ImageView
+                android:layout_width="50dp"
+                android:layout_height="50dp"
+                android:src="@android:drawable/ic_btn_speak_now"
+                android:background="@drawable/circle_gray"
+                android:backgroundTint="#FFFFFF"
+                android:padding="12dp"
+                android:tint="#000000"
+                android:layout_marginHorizontal="20dp"/>
+        </LinearLayout>
+
+        <!-- End Call Button -->
+        <Button
+            android:id="@+id/btnCancel"
+            android:layout_width="70dp"
+            android:layout_height="70dp"
+            android:background="@drawable/circle_gray"
+            android:backgroundTint="#FF4444" 
+            android:drawableTop="@android:drawable/ic_menu_close_clear_cancel"
+            android:drawableTint="#FFFFFF"
+            android:padding="15dp"
+            android:elevation="5dp"/>
+            
+    </LinearLayout>
+
+</RelativeLayout>

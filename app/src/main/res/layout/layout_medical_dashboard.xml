@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFFFF">
+
+    <!-- 1. TOP BAR -->
+    <LinearLayout
+        android:id="@+id/topBar"
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:background="#D32F2F"
+        android:gravity="center_vertical"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp">
+        
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="🏥"  
+            android:textSize="24sp"/>
+            
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text=" Medical Passport"
+            android:textColor="#FFFFFF"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:layout_marginStart="8dp"/>
+            
+        <View
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_weight="1"/>
+            
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="SOS"
+            android:textColor="#FFFFFF"
+            android:textStyle="bold"/>
+    </LinearLayout>
+
+    <!-- 2. SCROLLABLE CONTENT -->
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@id/topBar"
+        android:layout_above="@id/bottomNav">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="20dp">
+
+            <!-- PROFILE SECTION -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:padding="24dp"
+                android:background="#FAFAFA">
+
+                <!-- Avatar Placeholder -->
+                <FrameLayout
+                    android:layout_width="80dp"
+                    android:layout_height="80dp"
+                    android:background="@drawable/circle_gray">
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="👤"
+                        android:textSize="40sp"
+                        android:layout_gravity="center"/>
+                </FrameLayout>
+
+                <TextView
+                    android:id="@+id/tvProfileName"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Patient Name"
+                    android:textSize="20sp"
+                    android:textStyle="bold"
+                    android:textColor="#212121"
+                    android:layout_marginTop="12dp"/>
+
+                <TextView
+                    android:id="@+id/tvProfileDetails"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="25 Yrs • Male • O+ Blood"
+                    android:textSize="14sp"
+                    android:textColor="#757575"
+                    android:layout_marginTop="4dp"/>
+            </LinearLayout>
+
+            <!-- 3. GRID MENU -->
+            <GridLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:columnCount="3"
+                android:padding="16dp"
+                android:alignmentMode="alignMargins"
+                android:columnOrderPreserved="false">
+
+                <!-- Grid Item: Personal -->
+                <include layout="@layout/item_grid_menu" 
+                    android:id="@+id/menuPersonal" />
+                
+                <!-- Grid Item: Contacts -->
+                <include layout="@layout/item_grid_menu" 
+                    android:id="@+id/menuContacts" />
+                
+                <!-- Grid Item: Address -->
+                <include layout="@layout/item_grid_menu" 
+                    android:id="@+id/menuAddress" />
+                
+                <!-- Grid Item: Medical -->
+                <include layout="@layout/item_grid_menu" 
+                     android:id="@+id/menuMedical" />
+
+                <!-- Grid Item: Meds -->
+                <include layout="@layout/item_grid_menu" 
+                     android:id="@+id/menuMeds" />
+
+                <!-- Grid Item: Allergies -->
+                <include layout="@layout/item_grid_menu" 
+                     android:id="@+id/menuAllergies" />
+
+                <!-- Grid Item: Doctors -->
+                <include layout="@layout/item_grid_menu" 
+                     android:id="@+id/menuDoctors" />
+                     
+                <!-- Grid Item: Hospital -->
+                <include layout="@layout/item_grid_menu" 
+                     android:id="@+id/menuHospital" />
+                     
+                <!-- Grid Item: Insurance -->
+                <include layout="@layout/item_grid_menu" 
+                     android:id="@+id/menuInsurance" />
+            </GridLayout>
+
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- 4. BOTTOM NAV -->
+    <LinearLayout
+        android:id="@+id/bottomNav"
+        android:layout_width="match_parent"
+        android:layout_height="60dp"
+        android:layout_alignParentBottom="true"
+        android:orientation="horizontal"
+        android:background="#FFFFFF"
+        android:elevation="8dp"
+        android:weightSum="3"
+        android:gravity="center_vertical">
+
+        <!-- Preview -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+            <TextView android:text="👁️" android:textSize="20sp"/>
+            <TextView android:text="Preview" android:textSize="10sp"/>
+        </LinearLayout>
+
+        <!-- EMERGENCY BUTTON (Highlighted) -->
+        <FrameLayout
+            android:layout_width="0dp"
+            android:layout_height="80dp"
+            android:layout_weight="1"
+            android:layout_marginBottom="20dp"
+            android:clipChildren="false">
+             <Button
+                android:id="@+id/btnClose"
+                android:layout_width="70dp"
+                android:layout_height="70dp"
+                android:background="@drawable/circle_red"
+                android:text="SOS"
+                android:textColor="#FFFFFF"
+                android:textStyle="bold"
+                android:layout_gravity="center"
+                android:elevation="6dp"/>
+        </FrameLayout>
+
+        <!-- QR ID -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+            <TextView android:text="📱" android:textSize="20sp"/>
+            <TextView android:text="QR ID" android:textSize="10sp"/>
+        </LinearLayout>
+        
+    </LinearLayout>
+
+</RelativeLayout>

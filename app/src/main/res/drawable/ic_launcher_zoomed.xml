@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <color android:color="#FFFFFF"/>
+    </item>
+    
+    <!-- Heavy Zoom: The key is to use a scale wrapper OR just use a giant bitmap size hack -->
+    <!-- Let's try the scale tag approach which is cleaner -->
+    <item>
+        <scale android:drawable="@drawable/app_logo"
+               android:scaleGravity="center"
+               android:scaleHeight="110%"
+               android:scaleWidth="110%" />
+    </item>
+</layer-list>
